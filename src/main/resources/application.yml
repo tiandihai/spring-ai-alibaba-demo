@@ -1,0 +1,21 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: spring-ai-alibaba-demo
+  ai:
+    dashscope:
+      # Read your API key from the AI_DASHSCOPE_API_KEY env var.
+      # Get one from https://bailian.console.aliyun.com/
+      api-key: ${AI_DASHSCOPE_API_KEY:}
+      chat:
+        options:
+          # Common Qwen models: qwen-max, qwen-plus, qwen-turbo, qwen-long
+          model: qwen-plus
+          temperature: 0.7
+
+logging:
+  level:
+    com.alibaba.cloud.ai: INFO
+    org.springframework.ai: INFO
